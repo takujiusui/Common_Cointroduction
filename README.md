@@ -1,6 +1,6 @@
 ### This repository is for the project: "For colonization success, should hosts and microbes travel alone, together, or swap partners along the way?".
 
-Usui, T., Yu, J., Frederickson, M.F. (2025)
+Usui, T., Yu, J., Frederickson, M.F. (2026)
 
 All scripts and data are in [code](https://github.com/takujiusui/Common_CoIntroduction/tree/main/code) and [data](https://github.com/takujiusui/Common_CoIntroduction/tree/main/data) folders, respectively.
 
