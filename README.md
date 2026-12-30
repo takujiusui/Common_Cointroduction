@@ -2,7 +2,12 @@
 
 Usui, T., Yu, J., Frederickson, M.F. (2026)
 
-All scripts and data are in [code](https://github.com/takujiusui/Common_CoIntroduction/tree/main/code) and [data](https://github.com/takujiusui/Common_CoIntroduction/tree/main/data) folders, respectively.
+
+**Online correction (December 2026):** We detected an error in the Greengenes2 reference backbone (McDonald et al. 2024 Nature Biotechnology, 42: 715-718), which is mis-classifying a chloroplast sequence as a bacterium in the family Marinilabiliaceae (JC017 sp004296775) in version 2022.10, or as a cyanobacterium in the family Coleofasciculaceae (Caldora sp010672925) in version 2024.09. We have now removed this sequence from all analyses. The published paper has been updated to reflect this error.
+
+The original version of the code and data has been preserved under the [v1.0 tag](https://github.com/takujiusui/Common_Cointroduction/tree/v1.0).
+
+All scripts and data are in code and data folders, respectively.
 
 List of .R scripts in **code**:
 1. `1_host_growth.R` --- analysis of host performance by treatment group
