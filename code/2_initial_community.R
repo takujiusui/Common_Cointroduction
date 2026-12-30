@@ -33,6 +33,10 @@ ps@sam_data
 # Convert to df
 df <- psmelt(ps)
 
+### CORRECTION: Remove potential chloroplast sequence being assigned as Marinilabiliaceae
+ps <- phyloseq::subset_taxa(ps, species != " JC017 sp004296775")
+df <- df %>% filter(!df$species == " JC017 sp004296775")
+
 
 #-------------------------------------------------------------------------------
 # Bar plot of initial inocula (Figure 2A)
@@ -74,12 +78,12 @@ sum_family0 <- sum_family0 %>%
   summarise(sumprop = sum(prop))
 
 # Set colours for plot
-set.seed(13)
-n_groups0 <- length(unique(sum_family0$family))
-qual_col_pals = brewer.pal.info[brewer.pal.info$category == 'qual',]
-col_vector = unlist(mapply(brewer.pal, qual_col_pals$maxcolors, rownames(qual_col_pals)))
-group_colors0 <- sample(col_vector, n_groups0)
-names(group_colors0) <- unique(sum_family0$family)
+og_colours <- readRDS("./data/Fig2A_ogcolours.rds") # get colours from original figure
+length(og_colours) # 54 colours originally
+n_groups0 <- length(unique(sum_family0$family)) # we now have 53 families (excluding Marinilabiliaceae)
+names(og_colours)[-which(names(og_colours) %in% unique(sum_family0$family))] # confirm missing
+unique(sum_family0$family) %in% names(og_colours) # confirm all else is present
+group_colors0 <- og_colours # use original colours for new plot
 
 # Add metadata
 df0_meta <- df0 %>% select(Sample, field_sample_ID, treatment) %>% distinct()
@@ -733,7 +737,7 @@ stat.test <- as_tibble(data.frame(
   group1 = c("KSR_KSR", "KSR_KSR", "KSR_KSR"),
   group2 = c("CDV_KSR", "KSR_CDV", "CDV_CDV"),
   p.adj = c(0.001, 0.001, 0.001),
-  p.signif = c("***", "**", "**")))
+  p.signif = c("***", "**", "*")))
 
 # Figure 2D
 p9 <- ggplot() +
@@ -968,12 +972,11 @@ sum_family0 %>% group_by(family, Sample) %>%
 sum_family0 %>% group_by(Sample) %>% summarise(sum = sum(sumprop)) # check adds to 100
 
 # Set colours
-set.seed(13)
-n_groups0 <- length(unique(sum_family0$family))
-qual_col_pals = brewer.pal.info[brewer.pal.info$category == 'qual',]
-col_vector = unlist(mapply(brewer.pal, qual_col_pals$maxcolors, rownames(qual_col_pals)))
-group_colors0 <- sample(col_vector, n_groups0)
-names(group_colors0) <- unique(sum_family0$family)
+group_colors0 <- readRDS("./data/FigS1_ogcolours.rds") # get colours from original figure
+length(group_colors0) # 57 colours originally
+n_groups0 <- length(unique(sum_family0$family)) # new is 56 families
+names(group_colors0)[-which(names(group_colors0) %in% unique(sum_family0$family))] # confirm missing
+unique(sum_family0$family) %in% names(group_colors0) # confirm all else present
 
 # Add metadata
 df0 %>% select(Sample, field_sample_ID, treatment) %>% distinct() -> df0_meta

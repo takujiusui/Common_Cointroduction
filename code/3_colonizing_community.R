@@ -29,6 +29,10 @@ ps@sam_data
 # Convert to df
 df <- psmelt(ps)
 
+### CORRECTION: Remove potential chloroplast sequence being assigned as Marinilabiliaceae
+ps <- phyloseq::subset_taxa(ps, species != " JC017 sp004296775")
+df <- df %>% filter(!df$species == " JC017 sp004296775")
+
 
 #-------------------------------------------------------------------------------
 # Beta-diversity in common garden communities over time
@@ -94,8 +98,8 @@ p1 <-
   scale_linetype_manual(values=c("CDV" = 5, "KSR" = 1)) +
   scale_shape_manual(values=c("CDV" = 1, "KSR" = 19)) +
   scale_alpha_manual(values=c("CDV" = 0, "KSR" = 0.6)) +
-  scale_y_continuous(limit = c(-0.15, 0.35), breaks = seq(-0.1, 0.3, 0.2)) +
-  scale_x_continuous(limit = c(-0.15, 0.35), breaks = seq(-0.1, 0.3, 0.2)) +
+  scale_y_continuous(limit = c(-0.15, 0.25), breaks = seq(-0.1, 0.2, 0.1)) +
+  scale_x_continuous(limit = c(-0.15, 0.25), breaks = seq(-0.1, 0.2, 0.1)) +
   xlab(paste0("Axis 1 (", round(percentage_explained[1],1), "%)")) +
   ylab(paste0("Axis 2 (", round(percentage_explained[2],1), "%)")) +
   theme_light() +
@@ -169,8 +173,8 @@ p2 <-
   scale_linetype_manual(values=c("CDV" = 5, "KSR" = 1)) +
   scale_shape_manual(values=c("CDV" = 1, "KSR" = 19)) +
   scale_alpha_manual(values=c("CDV" = 0, "KSR" = 0.6)) +
-  scale_y_continuous(limit = c(-0.3, 0.6), breaks = seq(-0.3, 0.6, 0.2)) +
-  scale_x_continuous(limit = c(-0.3, 0.6), breaks = seq(-0.3, 0.6, 0.2)) +
+  scale_y_continuous(limit = c(-0.4, 0.6), breaks = seq(-0.3, 0.6, 0.2)) +
+  scale_x_continuous(limit = c(-0.4, 0.6), breaks = seq(-0.3, 0.6, 0.2)) +
   xlab(paste0("Axis 1 (", round(percentage_explained[1],1), "%)")) +
   ylab(paste0("Axis 2 (", round(percentage_explained[2],1), "%)")) +
   theme_light() +
@@ -250,8 +254,8 @@ p3 <- ggplot(data = pcoa_wunif_sterile_df, aes(x = Dim1, y = Dim2)) +
   scale_linetype_manual(values = c("CDV" = 5, "KSR" = 1)) +
   scale_shape_manual(values = c("CDV" = 1, "KSR" = 19)) +
   scale_alpha_manual(values = c("CDV" = 0, "KSR" = 0.6)) +
-  scale_y_continuous(limit = c(-0.12, 0.32), breaks = seq(-0.1, 0.3, 0.1)) +
-  scale_x_continuous(limit = c(-0.12, 0.32), breaks = seq(-0.1, 0.3, 0.1)) +
+  scale_y_continuous(limit = c(-0.15, 0.15), breaks = seq(-0.1, 0.3, 0.1)) +
+  scale_x_continuous(limit = c(-0.15, 0.15), breaks = seq(-0.1, 0.3, 0.1)) +
   xlab(paste0("Axis 1 (", round(percentage_explained[1],1), "%)")) +
   ylab(paste0("Axis 2 (", round(percentage_explained[2],1), "%)")) +
   theme_light() +
@@ -272,7 +276,7 @@ p3
 
 
 #-------------------------------------------------------------------------------
-# What is happening between CDV and KSR inoculated hosts? (Figure S12)
+# What is happening between CDV and KSR inoculated hosts?
 #-------------------------------------------------------------------------------
 
 # Filter to samples with initially CDV and KSR microbes only
@@ -491,8 +495,8 @@ p6 <-
   scale_linetype_manual(values=c("CDV" = 5, "KSR" = 1)) +
   scale_shape_manual(values=c("CDV" = 1, "KSR" = 19)) +
   scale_alpha_manual(values=c("CDV" = 0, "KSR" = 0.6)) +
-  scale_y_continuous(limit = c(-0.15, 0.35), breaks = seq(-0.1, 0.3, 0.2)) +
-  scale_x_continuous(limit = c(-0.15, 0.35), breaks = seq(-0.1, 0.3, 0.2)) +
+  #scale_y_continuous(limit = c(-0.15, 0.35), breaks = seq(-0.1, 0.3, 0.2)) +
+  #scale_x_continuous(limit = c(-0.15, 0.35), breaks = seq(-0.1, 0.3, 0.2)) +
   xlab(paste0("Axis 1 (", round(percentage_explained[1],1), "%)")) +
   ylab(paste0("Axis 2 (", round(percentage_explained[2],1), "%)")) +
   theme_light() +

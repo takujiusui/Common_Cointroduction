@@ -25,13 +25,10 @@ HPDintervallower <- function(x){return(HPDinterval(mcmc(x))[[1]])}
 #-------------------------------------------------------------------------------
 
 # Load host-microbial data
-df_host_microbe <- read.csv("./data/5_host_pcoa.csv")
+df_host_microbe <- read.csv("./data/5_host_pcoa.csv") ### note dataframe no longer contains Marinilabiliaceae
 
-# Log-shift transformation of PCoA1
-summary(df_host_microbe$PCOA1) # min -0.08532
-df_host_microbe$PCOA1_logshift <- log(df_host_microbe$PCOA1+0.09)
-hist(df_host_microbe$PCOA1, breaks = 20)
-hist(df_host_microbe$PCOA1_logshift, breaks = 20)
+# Log-shift transformation of PCoA1 no longer necessary
+hist(df_host_microbe$PCOA1, breaks = 20) # ok, no longer need to log-shift
 hist(df_host_microbe$PCOA2, breaks = 20)
 
 # Check of growth rate estimates as estimated for each time interval
@@ -60,7 +57,7 @@ prior <- list(R = list(V = 1, nu = 0.002),
                        G1 = list(V = 1, nu = 0.002)))
 
 # Model
-m1 <-MCMCglmm(r ~ PCOA1_logshift, random = ~pair_ID + platform_ID + sample_day + treatment, 
+m1 <-MCMCglmm(r ~ PCOA1, random = ~pair_ID + platform_ID + sample_day + treatment, 
               family = "gaussian",
               data = df_host_microbe, nitt = 50000, burnin = 1000, thin = 10, prior = prior)
 summary(m1)
@@ -75,8 +72,8 @@ m1.fix <- m1$Sol
 m2.fix <- m2$Sol
 
 # Set pred values
-dimpreds1 <- seq(from = min(df_host_microbe$PCOA1_logshift), 
-                 to = max(df_host_microbe$PCOA1_logshift), 
+dimpreds1 <- seq(from = min(df_host_microbe$PCOA1), 
+                 to = max(df_host_microbe$PCOA1), 
                  length.out = 1000)
 dimpreds2 <- seq(from = min(df_host_microbe$PCOA2), 
                  to = max(df_host_microbe$PCOA2), 
@@ -95,7 +92,7 @@ m2preds <- data.frame(med_r = preds2, lci_r = HPDIs2[1,], uci_r = HPDIs2[2,], Di
 # FIGURE 4C & 4D
 p1 <- 
   ggplot() +
-  geom_point(data = df_host_microbe, aes(x = PCOA1_logshift, y = r), size = 2, alpha = 0.5) +
+  geom_point(data = df_host_microbe, aes(x = PCOA1, y = r), size = 2, alpha = 0.5) +
   geom_line(data = m1preds, aes(x = Dim1, y = med_r), linewidth = 1) +
   geom_ribbon(data = m1preds, aes(ymin = lci_r, ymax = uci_r, x = Dim1), alpha = 0.2) +
   ylab("Host growth (N/day)") + 
@@ -151,7 +148,7 @@ plot_grid(p1, p2)
 #-------------------------------------------------------------------------------
 
 # Load pairwise difference data
-growth_diffs <- read.csv("./data/6_pairwise_growth_diffs.csv")
+growth_diffs <- read.csv("./data/6_pairwise_growth_diffs.csv") ### note dataframe no longer contains Marinilabiliaceae
 
 # Prior
 prior <- list(R = list(V = 1, nu = 0.002))
@@ -251,3 +248,4 @@ p3 <-
         plot.margin = margin(10, 10, 10, 10)) + 
   facet_grid(~sample_day, labeller = labeller(sample_days = day_labels))
 p3
+
